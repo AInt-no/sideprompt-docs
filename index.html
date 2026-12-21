@@ -1,45 +1,264 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SidePrompt - Privacy Policy & Support</title>
+<title>SidePrompt — Privacy Policy &amp; Support</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.75; color: #0f172a; background: #f8fafc; }
-  h1 { font-size: 1.8rem; margin-bottom: 0.4rem; }
-  h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #cbd5e1; padding-bottom: 0.3rem; }
-  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px 28px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
-  .muted { color: #64748b; font-size: 0.9rem; }
-  a { color: #2563eb; }
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #0f766e;
+    --accent-soft: #f0fdfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "PingFang SC", "PingFang TC", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+    max-width: 760px;
+    margin: 32px auto;
+    padding: 0 18px 48px;
+    line-height: 1.75;
+    color: var(--text);
+    background: var(--bg);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 30px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  h1 { font-size: 1.85rem; margin: 0; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin: 4px 0 0; }
+  .lang-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 14px 0 22px;
+  }
+  .lang-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .lang-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  h2 {
+    font-size: 1.18rem;
+    margin-top: 1.9rem;
+    margin-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.35rem;
+  }
+  ul { padding-left: 1.25rem; }
+  li { margin-bottom: 0.45rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #ccfbf1;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  a { color: #0f766e; text-decoration: none; font-weight: 500; }
+  a:hover { text-decoration: underline; }
+  .footer { margin-top: 2rem; color: var(--muted); font-size: 0.86rem; }
+  [data-lang-section] { display: none; }
+  [data-lang-section].active { display: block; }
 </style>
 </head>
 <body>
   <div class="card">
-    <h1>SidePrompt</h1>
-    <p class="muted">Privacy Policy &amp; Support / プライバシーポリシー・サポート</p>
+    <header>
+      <div>
+        <h1>SidePrompt</h1>
+        <p class="subtitle">Voice AI Launcher &mdash; Privacy Policy &amp; Support</p>
+      </div>
+      <span class="badge">No Data Collected</span>
+    </header>
 
-    <h2 id="privacy">プライバシーポリシー（日本語）</h2>
-    <p>SidePrompt（以下「本アプリ」）は、ユーザーのプライバシーを最優先に設計されています。</p>
-    <ul>
-      <li><strong>データ収集なし</strong>：本アプリは、個人情報、音声データ、文字起こしテキスト、利用履歴、位置情報、診断データを開発者または第三者のサーバーへ送信・収集しません。</li>
-      <li><strong>オンデバイス音声認識</strong>：音声の文字起こしは Apple iOS のオンデバイス音声認識機能を用いて端末内で完結します。</li>
-      <li><strong>端末内保存</strong>：送信履歴、カスタム誤変換辞書、定型句プリセット、カスタムURL設定、および任意で登録するBYOK APIキーは、すべて端末内（ローカルストレージ）のみに保存されます。</li>
-      <li><strong>外部アプリ連携</strong>：ユーザーが明示的に送信操作を行った場合のみ、選択したAIアプリ（ChatGPT、Claude、Gemini、Grok、カスタムURL等）またはBYOKで指定したAPIへテキストが渡されます。</li>
-    </ul>
+    <nav class="lang-bar" aria-label="Language">
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="ja">日本語</button>
+      <button class="lang-btn" data-lang="zh-Hans">简体中文</button>
+      <button class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+      <button class="lang-btn" data-lang="de">Deutsch</button>
+      <button class="lang-btn" data-lang="fr">Français</button>
+      <button class="lang-btn" data-lang="es">Español</button>
+      <button class="lang-btn" data-lang="ko">한국어</button>
+    </nav>
 
-    <h2>Privacy Policy (English)</h2>
-    <p>SidePrompt is designed to be private by default.</p>
-    <ul>
-      <li><strong>No Data Collected</strong>: SidePrompt does not collect, track, or transmit personal information, audio recordings, transcripts, usage analytics, or diagnostics to the developer or third-party servers.</li>
-      <li><strong>On-Device Processing</strong>: Speech recognition is performed on-device using Apple iOS speech recognition.</li>
-      <li><strong>Local Storage Only</strong>: History, custom dictionary entries, prompt presets, custom URLs, and optional BYOK API keys are stored strictly on your device.</li>
-      <li><strong>User-Initiated Handoff</strong>: Text is only sent to the AI app or URL destination you explicitly choose.</li>
-    </ul>
+    <div id="privacy"></div>
 
-    <h2 id="support">サポート / Support</h2>
-    <p>不具合のご報告・機能のご要望・お問い合わせは、以下のメールアドレスまでご連絡ください。</p>
-    <p>Email: <a href="mailto:harutoon10@gmail.com">harutoon10@gmail.com</a></p>
-    <p class="muted">© 2026 Haruto Yamada</p>
+    <section data-lang-section="en">
+      <h2>Privacy Policy</h2>
+      <p>SidePrompt is designed to be private by default.</p>
+      <ul>
+        <li><strong>No Data Collected</strong>: SidePrompt does not collect, track, or transmit personal information, audio recordings, transcripts, usage analytics, location data, or diagnostics to the developer or third-party servers.</li>
+        <li><strong>On-Device Processing</strong>: Speech recognition runs on-device using Apple iOS speech recognition.</li>
+        <li><strong>Local Storage Only</strong>: History, custom dictionary entries, prompt presets, custom URLs, and optional BYOK (Bring Your Own Key) API keys are stored strictly on your device.</li>
+        <li><strong>User-Initiated Handoff</strong>: Text is only sent to the AI app, URL destination, or BYOK API endpoint you explicitly choose.</li>
+      </ul>
+      <h2>Support</h2>
+      <p>For bug reports, feature requests, or questions, please contact us by email:</p>
+    </section>
+
+    <section data-lang-section="ja">
+      <h2>プライバシーポリシー</h2>
+      <p>SidePrompt（以下「本アプリ」）は、ユーザーのプライバシーを最優先に設計されています。</p>
+      <ul>
+        <li><strong>データ収集なし</strong>：本アプリは、個人情報、音声データ、文字起こしテキスト、利用履歴、位置情報、診断データを開発者または第三者のサーバーへ送信・収集しません。</li>
+        <li><strong>オンデバイス音声認識</strong>：音声の文字起こしは Apple iOS のオンデバイス音声認識機能を用いて端末内で完結します。</li>
+        <li><strong>端末内保存</strong>：送信履歴、カスタム誤変換辞書、定型句プリセット、カスタムURL設定、および任意で登録するBYOK APIキーは、すべて端末内（ローカルストレージ）のみに保存されます。</li>
+        <li><strong>外部アプリ連携</strong>：ユーザーが明示的に送信操作を行った場合のみ、選択したAIアプリ（ChatGPT、Claude、Gemini、Grok、カスタムURL等）またはBYOKで指定したAPIへテキストが渡されます。</li>
+      </ul>
+      <h2>サポート</h2>
+      <p>不具合のご報告・機能のご要望・お問い合わせは、以下のメールアドレスまでご連絡ください。</p>
+    </section>
+
+    <section data-lang-section="zh-Hans">
+      <h2>隐私政策</h2>
+      <p>SidePrompt 以隐私优先为设计原则。</p>
+      <ul>
+        <li><strong>不收集任何数据</strong>：本应用不会向开发者或第三方服务器收集、追踪或上传个人信息、录音、转写文本、使用记录、位置信息或诊断数据。</li>
+        <li><strong>设备端语音识别</strong>：语音转文字使用 Apple iOS 本地语音识别功能在设备端完成。</li>
+        <li><strong>仅限本地存储</strong>：历史记录、自定义纠错词典、提示词预设、自定义 URL 以及可选的自备 API Key（BYOK）均仅保存在您的设备本地。</li>
+        <li><strong>用户主动触发</strong>：仅当您主动发起发送或润色操作时，文本才会传递至您指定的 AI 应用、自定义 URL 或 BYOK API 端点。</li>
+      </ul>
+      <h2>技术支持</h2>
+      <p>如需反馈问题、提出建议或咨询支持，请发送邮件至：</p>
+    </section>
+
+    <section data-lang-section="zh-Hant">
+      <h2>隱私權政策</h2>
+      <p>SidePrompt 以隱私優先為核心設計原則。</p>
+      <ul>
+        <li><strong>不收集任何資料</strong>：本 App 不會向開發者或第三方伺服器收集、追蹤或傳送個人資訊、錄音、轉錄文字、使用統計、位置資訊或診斷資料。</li>
+        <li><strong>裝置端語音辨識</strong>：語音轉文字透過 Apple iOS 裝置端語音辨識功能於本機完成。</li>
+        <li><strong>僅限本機儲存</strong>：傳送紀錄、自訂詞典、提示詞預設、自訂 URL 與選用的自備 API 金鑰（BYOK）皆僅儲存於您的裝置本機。</li>
+        <li><strong>由使用者主動傳送</strong>：僅在您明確執行傳送或潤飾操作時，文字才會傳遞至您選擇的 AI 應用程式、自訂 URL 或 BYOK API 端點。</li>
+      </ul>
+      <h2>支援與聯絡</h2>
+      <p>若有問題回報、功能建議或其他詢問，請透過電子郵件聯絡我們：</p>
+    </section>
+
+    <section data-lang-section="de">
+      <h2>Datenschutzerklärung</h2>
+      <p>SidePrompt ist standardmäßig auf maximalen Datenschutz ausgelegt.</p>
+      <ul>
+        <li><strong>Keine Datenerhebung</strong>: SidePrompt erhebt, verfolgt oder überträgt weder personenbezogene Daten noch Audioaufnahmen, Transkripte, Nutzungsstatistiken, Standortdaten oder Diagnoseberichte an Entwickler- oder Drittserver.</li>
+        <li><strong>Verarbeitung auf dem Gerät</strong>: Die Spracherkennung erfolgt lokal auf dem Gerät über Apple iOS.</li>
+        <li><strong>Nur lokale Speicherung</strong>: Verlauf, eigenes Wörterbuch, Prompt-Vorlagen, benutzerdefinierte URLs und optionale eigene API-Keys (BYOK) bleiben ausschließlich auf Ihrem Gerät gespeichert.</li>
+        <li><strong>Nutzergesteuerte Übergabe</strong>: Texte werden nur an die von Ihnen ausdrücklich gewählte KI-App, URL oder den konfigurierten BYOK-Endpunkt übergeben.</li>
+      </ul>
+      <h2>Support</h2>
+      <p>Bei Fehlerberichten, Funktionswünschen oder Fragen erreichen Sie uns per E-Mail:</p>
+    </section>
+
+    <section data-lang-section="fr">
+      <h2>Politique de confidentialité</h2>
+      <p>SidePrompt est conçu dès l’origine pour protéger votre vie privée.</p>
+      <ul>
+        <li><strong>Aucune collecte de données</strong> : SidePrompt ne collecte, ne suit ni ne transmet aucune donnée personnelle, enregistrement audio, transcription, statistique d’utilisation, localisation ou donnée de diagnostic au développeur ou à des serveurs tiers.</li>
+        <li><strong>Traitement sur l’appareil</strong> : La reconnaissance vocale s’effectue localement via Apple iOS.</li>
+        <li><strong>Stockage strictement local</strong> : L’historique, le dictionnaire personnalisé, les préréglages, les URL personnalisées et les clés API optionnelles (BYOK) restent uniquement sur votre appareil.</li>
+        <li><strong>Transfert initié par l’utilisateur</strong> : Le texte n’est transmis qu’à l’application IA, à l’URL ou au point de terminaison BYOK que vous choisissez explicitement.</li>
+      </ul>
+      <h2>Assistance</h2>
+      <p>Pour signaler un bug, proposer une amélioration ou poser une question, contactez-nous par e-mail :</p>
+    </section>
+
+    <section data-lang-section="es">
+      <h2>Política de privacidad</h2>
+      <p>SidePrompt está diseñado con la privacidad como prioridad desde el primer momento.</p>
+      <ul>
+        <li><strong>Sin recopilación de datos</strong>: SidePrompt no recopila, rastrea ni envía información personal, grabaciones de audio, transcripciones, analíticas, ubicación ni diagnósticos al desarrollador ni a servidores de terceros.</li>
+        <li><strong>Procesamiento en el dispositivo</strong>: El reconocimiento de voz se realiza localmente mediante Apple iOS.</li>
+        <li><strong>Solo almacenamiento local</strong>: El historial, diccionario personalizado, plantillas, URL personalizadas y claves API opcionales (BYOK) se guardan únicamente en su dispositivo.</li>
+        <li><strong>Envío iniciado por el usuario</strong>: El texto solo se comparte con la app de IA, URL o punto de conexión BYOK que usted seleccione expresamente.</li>
+      </ul>
+      <h2>Soporte</h2>
+      <p>Para reportar errores, sugerir funciones o realizar consultas, escríbanos por correo electrónico:</p>
+    </section>
+
+    <section data-lang-section="ko">
+      <h2>개인정보 처리방침</h2>
+      <p>SidePrompt는 사용자 개인정보 보호를 최우선으로 설계되었습니다.</p>
+      <ul>
+        <li><strong>데이터 수집 없음</strong>: 본 앱은 개인정보, 음성 녹음, 텍스트 변환 내용, 사용 기록, 위치 정보 또는 진단 데이터를 개발자나 제3자 서버로 수집·전송하지 않습니다.</li>
+        <li><strong>온디바이스 음성 인식</strong>: 음성 인식은 Apple iOS 온디바이스 음성 인식 기능을 통해 기기 내에서 처리됩니다.</li>
+        <li><strong>기기 내 로컬 저장</strong>: 전송 기록, 사용자 지정 사전, 프롬프트 프리셋, 커스텀 URL 및 선택적 BYOK API 키는 모두 사용자 기기 내부에만 저장됩니다.</li>
+        <li><strong>사용자 직접 전송</strong>: 사용자가 명시적으로 전송 또는 다듬기 작업을 실행한 경우에만 선택한 AI 앱, 커스텀 URL 또는 BYOK API 엔드포인트로 텍스트가 전달됩니다.</li>
+      </ul>
+      <h2>지원 및 문의</h2>
+      <p>버그 신고, 기능 제안 또는 문의 사항은 아래 이메일로 연락해 주세요:</p>
+    </section>
+
+    <div id="support">
+      <p>Email: <a href="mailto:harutoon10@gmail.com">harutoon10@gmail.com</a></p>
+      <p class="footer">&copy; 2026 Haruto Yamada &mdash; SidePrompt</p>
+    </div>
   </div>
+
+  <script>
+    (function () {
+      var supported = ['en', 'ja', 'zh-Hans', 'zh-Hant', 'de', 'fr', 'es', 'ko'];
+      function normalize(raw) {
+        if (!raw) return 'en';
+        var lower = String(raw).toLowerCase();
+        if (lower.startsWith('ja')) return 'ja';
+        if (lower.startsWith('zh-hant') || lower.includes('tw') || lower.includes('hk') || lower.includes('mo')) return 'zh-Hant';
+        if (lower.startsWith('zh')) return 'zh-Hans';
+        if (lower.startsWith('de')) return 'de';
+        if (lower.startsWith('fr')) return 'fr';
+        if (lower.startsWith('es')) return 'es';
+        if (lower.startsWith('ko')) return 'ko';
+        return 'en';
+      }
+      function setLang(code) {
+        var lang = supported.indexOf(code) >= 0 ? code : 'en';
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-lang-section]').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-lang-section') === lang);
+        });
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+      }
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get('lang') ? normalize(params.get('lang')) : normalize(navigator.language || 'en');
+      setLang(initial);
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'));
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
